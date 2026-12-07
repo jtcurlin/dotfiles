@@ -17,7 +17,7 @@ source $ZDOTDIR/plugins/powerlevel10k/powerlevel10k.zsh-theme
 # zsh plugin: zsh-autosuggestions
 source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+fpath=("$ZDOTDIR/completions" /opt/homebrew/share/zsh/site-functions $fpath)
 
 # enable zsh native completion system
 autoload -Uz compinit
@@ -27,12 +27,11 @@ compinit
 autoload -Uz bashcompinit
 bashcompinit
 
-# dbt completion
-[[ -r "$XDG_CONFIG_HOME/zsh/.dbt-completion.bash" ]] && \
-    source "$XDG_CONFIG_HOME/zsh/.dbt-completion.bash"
-
 # uv shell autocompletion
 eval "$(uv generate-shell-completion zsh)"
+
+# ty shell autocompletion
+eval "$(ty generate-shell-completion zsh)"
 
 # config/dotfiles bare repo
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
