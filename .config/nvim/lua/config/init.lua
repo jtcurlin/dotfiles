@@ -58,7 +58,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.lsp.enable({ "basedpyright", "ruff", "tofu_ls", "lua_ls", "dbt" })
+vim.lsp.enable({ "ty", "ruff", "tofu_ls", "lua_ls", "dbt" })
 
 vim.opt.completeopt = { "menu", "menuone", "noselect", "popup" }
 
@@ -94,7 +94,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.diagnostic.config({
   float = {
-    source = true, -- prefix floating lsp diagnostic window messages with the source lsp, e.g. `basedpyright: ...`
+    source = true, -- prefix floating lsp diagnostic window messages with the source lsp, e.g. `lua_ls: ...`
   },
 })
 
